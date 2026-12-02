@@ -1,0 +1,147 @@
+/* Reset básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: georgia, serif;
+  background: #fcf0ea;
+  color: #ffcdb0;
+}
+
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 25px 20px;
+}
+
+h1 {
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+/* ===== BARRA DE BOTÕES ===== */
+.barra {
+  display: flex;
+  flex-wrap: wrap;           /* quebra linha em telas pequenas */
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+button {
+  padding: 10px 16px;
+  border: none;
+  font-family: georgia;
+  border-radius: 6px;
+  background: #ffcdb0;
+  color: #666;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  background: #ffcdb0;
+}
+
+button:disabled {
+  background: #666;
+  color: #aaa;
+  cursor: not-allowed;
+}
+
+/* ===== PÁGINA DO CADERNO ===== */
+.pagina {
+  position: relative;
+  background: #fffdf5;              /* cor de papel */
+  border-left: 4px solid #e57373;   /* margem vermelha do caderno */
+  border-radius: 4px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+  padding: 15px 15px 30px 20px;
+  margin-bottom: 20px;
+}
+
+/* Área de escrita com linhas de caderno */
+.pagina textarea {
+  width: 100%;
+  height: 360px;
+  border: none;
+  outline: none;
+  resize: none;                     /* tira a alça de redimensionar */
+  background-color: transparent;
+  color: #666;
+  font-family: Georgia;
+  font-size: 18px;
+  line-height: 30px;                /* mesma altura das linhas desenhadas */
+  /* Desenha uma linha azul clara a cada 30px */
+  background-image: repeating-linear-gradient(
+    transparent, transparent 29px, #cfd8e3 29px, #cfd8e3 30px
+  );
+  background-attachment: local;     /* as linhas rolam junto com o texto */
+}
+
+/* Número da página no canto */
+.pagina .num {
+  position: absolute;
+  right: 15px;
+  bottom: 8px;
+  font-size: 13px;
+  color: #999;
+}
+
+/* ===== MODO ROLAGEM ===== */
+/* Todas as páginas aparecem empilhadas; a área rola para baixo */
+.modo-rolagem .caderno {
+  max-height: 70vh;
+  overflow-y: auto;
+  padding-right: 5px;
+}
+
+/* A navegação não é necessária neste modo */
+.modo-rolagem .navegacao {
+  display: none;
+}
+
+/* ===== MODO VIRAR PÁGINA ===== */
+.modo-pagina .caderno {
+  perspective: 1200px;              /* dá profundidade 3D à animação */
+  overflow: hidden;
+}
+
+/* Só a página ativa aparece */
+.modo-pagina .pagina {
+  display: none;
+  margin-bottom: 0;
+}
+
+.modo-pagina .pagina.ativa {
+  display: block;
+}
+
+.modo-pagina .navegacao {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+/* ===== ANIMAÇÃO DE VIRAR A PÁGINA ===== */
+/* A página gira em torno da borda esquerda, como a folha de um caderno */
+@keyframes virar {
+  from {
+    transform: rotateY(-90deg);
+    opacity: 0.4;
+  }
+  to {
+    transform: rotateY(0deg);
+    opacity: 1;
+  }
+}
+
+.pagina.virando {
+  transform-origin: left center;
+  animation: virar 0.6s ease;
+}

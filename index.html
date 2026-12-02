@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bloco de Notas</title>
+
+  <!-- Liga o arquivo de estilos (CSS) -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- A classe "modo-rolagem" ou "modo-pagina" é trocada pelo JavaScript -->
+  <main id="container" class="container modo-rolagem">
+    <h1>Bloco de Notas</h1>
+
+    <!-- Barra de ferramentas -->
+    <div class="barra">
+      <button id="btn-modo">Modo: Rolagem</button>
+      <button id="btn-nova">+ Nova página</button>
+      <button id="btn-excluir">Excluir página</button>
+    </div>
+
+    <!-- Caderno: o JavaScript cria as páginas aqui dentro -->
+    <div id="caderno" class="caderno"></div>
+
+    <!-- Navegação: só aparece no modo "Virar página" -->
+    <nav class="navegacao">
+      <button id="btn-anterior">◀ Anterior</button>
+      <span id="indicador">Página 1 de 1</span>
+      <button id="btn-proxima">Próxima ▶</button>
+    </nav>
+  </main>
+
+  <!-- O script vai no final para o HTML já existir quando o JS rodar -->
+  <script src="script.js"></script>
+</body>
+</html>
